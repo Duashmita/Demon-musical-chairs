@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://1mraj42jc4ky"]
 
-[ext_resource type="Script" uid="uid://bw227byo3u7uu" path="res://Manequins/manequin_pink.gd" id="1_itmxx"]
+[ext_resource type="Script" uid="uid://bw227byo3u7uu" path="res://Scripts/manequin_pink.gd" id="1_itmxx"]
 [ext_resource type="Texture2D" uid="uid://ds2hnnwnsojq" path="res://art/Manequins_Sheets/Manequin_pink.png" id="1_yc2qq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_itmxx"]
@@ -497,6 +497,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mqiqa"]
 size = Vector2(22, 61)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xugh"]
+size = Vector2(10, 60)
+
 [node name="ManequinPink" type="Node2D" unique_id=1592748576]
 script = ExtResource("1_itmxx")
 
@@ -506,6 +509,10 @@ animation = &"kick left"
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1404110834]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=2005891885]
+[node name="Front&Back Collison" type="CollisionShape2D" parent="CharacterBody2D" unique_id=2005891885]
 position = Vector2(0, -1.5)
 shape = SubResource("RectangleShape2D_mqiqa")
+
+[node name="Left&Right Collison" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1810523929]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_0xugh")
