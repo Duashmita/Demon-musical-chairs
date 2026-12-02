@@ -1,0 +1,79 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cy0vtt0ymu613"]
+
+[ext_resource type="Texture2D" uid="uid://vdyo11hpbfod" path="res://Assets/Untitled 13.png" id="1_q6i3h"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s17at"]
+atlas = ExtResource("1_q6i3h")
+region = Rect2(419, 40, 25, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kbw3c"]
+atlas = ExtResource("1_q6i3h")
+region = Rect2(419, 72, 25, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tqutq"]
+atlas = ExtResource("1_q6i3h")
+region = Rect2(419, 104, 25, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2yiiu"]
+atlas = ExtResource("1_q6i3h")
+region = Rect2(419, 136, 25, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n2otp"]
+atlas = ExtResource("1_q6i3h")
+region = Rect2(419, 168, 25, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_becn7"]
+atlas = ExtResource("1_q6i3h")
+region = Rect2(419, 136, 25, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xv7v3"]
+atlas = ExtResource("1_q6i3h")
+region = Rect2(419, 104, 25, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0yus6"]
+atlas = ExtResource("1_q6i3h")
+region = Rect2(419, 72, 25, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_take1"]
+atlas = ExtResource("1_q6i3h")
+region = Rect2(387, 40, 25, 16)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s17at")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kbw3c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tqutq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2yiiu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n2otp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_becn7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xv7v3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0yus6")
+}],
+"loop": 1,
+"name": &"active",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_take1")
+}],
+"loop": 0,
+"name": &"used",
+"speed": 1.0
+}]
