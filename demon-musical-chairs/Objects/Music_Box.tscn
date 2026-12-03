@@ -1,3 +1,9 @@
 [gd_scene format=3 uid="uid://bttf43thgkuuj"]
 
+[ext_resource type="SpriteFrames" uid="uid://dgs41rbsufu7n" path="res://art/object art/music_box_frames.tres" id="1_vgm34"]
+
 [node name="MusicBox" type="Node2D" unique_id=1953240361]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=288386279]
+sprite_frames = ExtResource("1_vgm34")
+animation = &"spin"

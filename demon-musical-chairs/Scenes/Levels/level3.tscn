@@ -1,9 +1,9 @@
 [gd_scene format=4]
 
-[ext_resource type="TileSet" path="res://Assets/tileset.tres" id="1_6cxjt"]
-[ext_resource type="SpriteFrames" path="res://Assets/chair_frames.tres" id="2_qxkdu"]
+[ext_resource type="TileSet" uid="uid://be10msf26imnc" path="res://art/tilesets/tileset.tres" id="1_6cxjt"]
+[ext_resource type="SpriteFrames" uid="uid://dfsvqcmb1hcat" path="res://art/object art/chair_frames.tres" id="2_qxkdu"]
 [ext_resource type="PackedScene" path="res://Scenes/Objects/arrow.tscn" id="3_ov3rk"]
-[ext_resource type="SpriteFrames" path="res://Assets/music_box_frames.tres" id="4_x0tam"]
+[ext_resource type="SpriteFrames" uid="uid://dgs41rbsufu7n" path="res://art/object art/music_box_frames.tres" id="4_x0tam"]
 
 [node name="level3" type="Node2D" unique_id=1115915053]
 
