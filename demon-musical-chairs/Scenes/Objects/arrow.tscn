@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="SpriteFrames" path="res://Assets/arrow_frames.tres" id="1_m7be0"]
+[ext_resource type="SpriteFrames" uid="uid://cy0vtt0ymu613" path="res://art/object art/arrow_frames.tres" id="1_m7be0"]
 
 [sub_resource type="Animation" id="Animation_48iav"]
 length = 0.8
