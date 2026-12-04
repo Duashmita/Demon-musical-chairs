@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://1mraj42jc4ky"]
 
-[ext_resource type="Script" uid="uid://bw227byo3u7uu" path="res://Scripts/manequin_pink.gd" id="1_itmxx"]
+[ext_resource type="Script" path="res://Scripts/mannequin.gd" id="1_itmxx"]
 [ext_resource type="Texture2D" uid="uid://ds2hnnwnsojq" path="res://art/Manequins_Sheets/Manequin_pink.png" id="1_yc2qq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_itmxx"]
