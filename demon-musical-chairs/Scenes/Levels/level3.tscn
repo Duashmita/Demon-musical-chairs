@@ -1,4 +1,4 @@
-[gd_scene format=4]
+[gd_scene format=4 uid="uid://ogw8qe040emc"]
 
 [ext_resource type="TileSet" uid="uid://be10msf26imnc" path="res://art/tilesets/tileset.tres" id="1_6cxjt"]
 [ext_resource type="SpriteFrames" uid="uid://dfsvqcmb1hcat" path="res://art/object art/chair_frames.tres" id="2_qxkdu"]
@@ -91,96 +91,96 @@ frame = 4
 
 [node name="Arrows" type="Node2D" parent="." unique_id=741084357]
 
-[node name="Arrow_8_to_12" type="Node2D" parent="Arrows" unique_id=1365956659 instance=ExtResource("3_ov3rk")]
+[node name="Arrow_8_to_12" parent="Arrows" unique_id=1365956659 instance=ExtResource("3_ov3rk")]
 position = Vector2(916, 208)
 metadata/bridge = NodePath("Bridges/Bridge_8_12")
 
-[node name="Arrow_12_to_8" type="Node2D" parent="Arrows" unique_id=1989448094 instance=ExtResource("3_ov3rk")]
+[node name="Arrow_12_to_8" parent="Arrows" unique_id=1989448094 instance=ExtResource("3_ov3rk")]
 position = Vector2(1004, 272)
 rotation = 3.1415925
 metadata/bridge = NodePath("Bridges/Bridge_8_12")
 
-[node name="Arrow_12_to_10" type="Node2D" parent="Arrows" unique_id=1508913689 instance=ExtResource("3_ov3rk")]
+[node name="Arrow_12_to_10" parent="Arrows" unique_id=1508913689 instance=ExtResource("3_ov3rk")]
 position = Vector2(1204, 272)
 metadata/bridge = NodePath("Bridges/Bridge_12_10")
 
-[node name="Arrow_10_to_12" type="Node2D" parent="Arrows" unique_id=1119255808 instance=ExtResource("3_ov3rk")]
+[node name="Arrow_10_to_12" parent="Arrows" unique_id=1119255808 instance=ExtResource("3_ov3rk")]
 position = Vector2(1424, 428)
 rotation = -1.5707964
 metadata/bridge = NodePath("Bridges/Bridge_12_10")
 
-[node name="Arrow_10_to_5" type="Node2D" parent="Arrows" unique_id=1183693199 instance=ExtResource("3_ov3rk")]
+[node name="Arrow_10_to_5" parent="Arrows" unique_id=1183693199 instance=ExtResource("3_ov3rk")]
 position = Vector2(1424, 532)
 rotation = 1.5707964
 metadata/bridge = NodePath("Bridges/Bridge_10_5")
 
-[node name="Arrow_5_to_10" type="Node2D" parent="Arrows" unique_id=1329982066 instance=ExtResource("3_ov3rk")]
+[node name="Arrow_5_to_10" parent="Arrows" unique_id=1329982066 instance=ExtResource("3_ov3rk")]
 position = Vector2(1456, 652)
 rotation = -1.5707964
 metadata/bridge = NodePath("Bridges/Bridge_10_5")
 
-[node name="Arrow_10_to_3" type="Node2D" parent="Arrows" unique_id=967112068 instance=ExtResource("3_ov3rk")]
+[node name="Arrow_10_to_3" parent="Arrows" unique_id=967112068 instance=ExtResource("3_ov3rk")]
 position = Vector2(1428, 496)
 metadata/bridge = NodePath("Bridges/Bridge_10_3")
 
-[node name="Arrow_3_to_10" type="Node2D" parent="Arrows" unique_id=815196493 instance=ExtResource("3_ov3rk")]
+[node name="Arrow_3_to_10" parent="Arrows" unique_id=815196493 instance=ExtResource("3_ov3rk")]
 position = Vector2(1680, 436)
 rotation = 1.5707964
 metadata/bridge = NodePath("Bridges/Bridge_10_3")
 
-[node name="Arrow_12_to_13" type="Node2D" parent="Arrows" unique_id=894174814 instance=ExtResource("3_ov3rk")]
+[node name="Arrow_12_to_13" parent="Arrows" unique_id=894174814 instance=ExtResource("3_ov3rk")]
 position = Vector2(1204, 240)
 metadata/bridge = NodePath("Bridges/Bridge_12_13")
 
-[node name="Arrow_13_to_12" type="Node2D" parent="Arrows" unique_id=1006979203 instance=ExtResource("3_ov3rk")]
+[node name="Arrow_13_to_12" parent="Arrows" unique_id=1006979203 instance=ExtResource("3_ov3rk")]
 position = Vector2(1456, 180)
 rotation = 1.5707964
 metadata/bridge = NodePath("Bridges/Bridge_12_13")
 
-[node name="Arrow_4_to_6" type="Node2D" parent="Arrows" unique_id=1096816863 instance=ExtResource("3_ov3rk")]
+[node name="Arrow_4_to_6" parent="Arrows" unique_id=1096816863 instance=ExtResource("3_ov3rk")]
 position = Vector2(496, 716)
 rotation = -1.5707964
 metadata/bridge = NodePath("Bridges/Bridge_4_6")
 
-[node name="Arrow_6_to_4" type="Node2D" parent="Arrows" unique_id=850284219 instance=ExtResource("3_ov3rk")]
+[node name="Arrow_6_to_4" parent="Arrows" unique_id=850284219 instance=ExtResource("3_ov3rk")]
 position = Vector2(532, 496)
 metadata/bridge = NodePath("Bridges/Bridge_4_6")
 
-[node name="Arrow_6_to_14" type="Node2D" parent="Arrows" unique_id=1548379178 instance=ExtResource("3_ov3rk")]
+[node name="Arrow_6_to_14" parent="Arrows" unique_id=1548379178 instance=ExtResource("3_ov3rk")]
 position = Vector2(332, 496)
 rotation = 3.1415925
 metadata/bridge = NodePath("Bridges/Bridge_6_14")
 
-[node name="Arrow_14_to_6" type="Node2D" parent="Arrows" unique_id=1807444831 instance=ExtResource("3_ov3rk")]
+[node name="Arrow_14_to_6" parent="Arrows" unique_id=1807444831 instance=ExtResource("3_ov3rk")]
 position = Vector2(240, 436)
 rotation = 1.5707964
 metadata/bridge = NodePath("Bridges/Bridge_6_14")
 
-[node name="Arrow_14_to_11" type="Node2D" parent="Arrows" unique_id=1966088452 instance=ExtResource("3_ov3rk")]
+[node name="Arrow_14_to_11" parent="Arrows" unique_id=1966088452 instance=ExtResource("3_ov3rk")]
 position = Vector2(240, 300)
 rotation = -1.5707964
 metadata/bridge = NodePath("Bridges/Bridge_14_11")
 
-[node name="Arrow_11_to_14" type="Node2D" parent="Arrows" unique_id=1976706773 instance=ExtResource("3_ov3rk")]
+[node name="Arrow_11_to_14" parent="Arrows" unique_id=1976706773 instance=ExtResource("3_ov3rk")]
 position = Vector2(208, 180)
 rotation = 1.5707964
 metadata/bridge = NodePath("Bridges/Bridge_14_11")
 
-[node name="Arrow_11_to_7" type="Node2D" parent="Arrows" unique_id=792364226 instance=ExtResource("3_ov3rk")]
+[node name="Arrow_11_to_7" parent="Arrows" unique_id=792364226 instance=ExtResource("3_ov3rk")]
 position = Vector2(212, 112)
 metadata/bridge = NodePath("Bridges/Bridge_11_7")
 
-[node name="Arrow_7_to_11" type="Node2D" parent="Arrows" unique_id=1906846304 instance=ExtResource("3_ov3rk")]
+[node name="Arrow_7_to_11" parent="Arrows" unique_id=1906846304 instance=ExtResource("3_ov3rk")]
 position = Vector2(364, 112)
 rotation = 3.1415925
 metadata/bridge = NodePath("Bridges/Bridge_11_7")
 
-[node name="Arrow_4_to_9" type="Node2D" parent="Arrows" unique_id=348564342 instance=ExtResource("3_ov3rk")]
+[node name="Arrow_4_to_9" parent="Arrows" unique_id=348564342 instance=ExtResource("3_ov3rk")]
 position = Vector2(492, 784)
 rotation = 3.1415925
 metadata/bridge = NodePath("Bridges/Bridge_4_9")
 
-[node name="Arrow_9_to_4" type="Node2D" parent="Arrows" unique_id=437261780 instance=ExtResource("3_ov3rk")]
+[node name="Arrow_9_to_4" parent="Arrows" unique_id=437261780 instance=ExtResource("3_ov3rk")]
 position = Vector2(208, 812)
 rotation = -1.5707964
 metadata/bridge = NodePath("Bridges/Bridge_4_9")
