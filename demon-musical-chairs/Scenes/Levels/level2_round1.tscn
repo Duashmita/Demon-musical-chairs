@@ -4,6 +4,7 @@
 [ext_resource type="SpriteFrames" uid="uid://dfsvqcmb1hcat" path="res://art/object art/chair_frames.tres" id="2_j4kte"]
 [ext_resource type="PackedScene" path="res://Scenes/Objects/arrow.tscn" id="3_cij8b"]
 [ext_resource type="SpriteFrames" uid="uid://dgs41rbsufu7n" path="res://art/object art/music_box_frames.tres" id="4_euyw3"]
+[ext_resource type="Script" path="res://Scripts/round_controller.gd" id="rc_round_controller"]
 
 [node name="level2_round1" type="Node2D" unique_id=1740250594]
 
@@ -274,3 +275,139 @@ metadata/bridge = NodePath("Bridges/Bridge_5_13")
 position = Vector2(992, 600)
 sprite_frames = ExtResource("4_euyw3")
 animation = &"spin"
+
+[node name="RoundController" type="Node" parent="."]
+script = ExtResource("rc_round_controller")
+
+[node name="PathPoints" type="Node2D" parent="."]
+
+[node name="Bridges" type="Node2D" parent="PathPoints"]
+
+[node name="Bridge_box_to_15_A" type="Marker2D" parent="PathPoints/Bridges"]
+position = Vector2(1072, 560)
+
+[node name="Bridge_box_to_15_B" type="Marker2D" parent="PathPoints/Bridges"]
+position = Vector2(1072, 464)
+
+[node name="Bridge_box_to_17_A" type="Marker2D" parent="PathPoints/Bridges"]
+position = Vector2(1072, 624)
+
+[node name="Bridge_box_to_17_B" type="Marker2D" parent="PathPoints/Bridges"]
+position = Vector2(1168, 656)
+
+[node name="Bridge_17_2_A" type="Marker2D" parent="PathPoints/Bridges"]
+position = Vector2(1328, 816)
+
+[node name="Bridge_17_2_B" type="Marker2D" parent="PathPoints/Bridges"]
+position = Vector2(1296, 1040)
+
+[node name="Bridge_2_14_A" type="Marker2D" parent="PathPoints/Bridges"]
+position = Vector2(1008, 1008)
+
+[node name="Bridge_2_14_B" type="Marker2D" parent="PathPoints/Bridges"]
+position = Vector2(912, 1008)
+
+[node name="Bridge_2_18_A" type="Marker2D" parent="PathPoints/Bridges"]
+position = Vector2(1168, 976)
+
+[node name="Bridge_2_18_B" type="Marker2D" parent="PathPoints/Bridges"]
+position = Vector2(1296, 1040)
+
+[node name="Bridge_14_12_A" type="Marker2D" parent="PathPoints/Bridges"]
+position = Vector2(784, 1040)
+
+[node name="Bridge_14_12_B" type="Marker2D" parent="PathPoints/Bridges"]
+position = Vector2(624, 1040)
+
+[node name="Bridge_17_5_A" type="Marker2D" parent="PathPoints/Bridges"]
+position = Vector2(1328, 656)
+
+[node name="Bridge_17_5_B" type="Marker2D" parent="PathPoints/Bridges"]
+position = Vector2(1360, 496)
+
+[node name="Bridge_5_11_A" type="Marker2D" parent="PathPoints/Bridges"]
+position = Vector2(1488, 432)
+
+[node name="Bridge_5_11_B" type="Marker2D" parent="PathPoints/Bridges"]
+position = Vector2(1744, 528)
+
+[node name="Bridge_12_3_A" type="Marker2D" parent="PathPoints/Bridges"]
+position = Vector2(464, 1104)
+
+[node name="Bridge_12_3_B" type="Marker2D" parent="PathPoints/Bridges"]
+position = Vector2(368, 1008)
+
+[node name="Bridge_3_16_A" type="Marker2D" parent="PathPoints/Bridges"]
+position = Vector2(368, 880)
+
+[node name="Bridge_3_16_B" type="Marker2D" parent="PathPoints/Bridges"]
+position = Vector2(336, 624)
+
+[node name="Bridge_16_6_A" type="Marker2D" parent="PathPoints/Bridges"]
+position = Vector2(240, 624)
+
+[node name="Bridge_16_6_B" type="Marker2D" parent="PathPoints/Bridges"]
+position = Vector2(336, 624)
+
+[node name="Bridge_6_10_A" type="Marker2D" parent="PathPoints/Bridges"]
+position = Vector2(464, 560)
+
+[node name="Bridge_6_10_B" type="Marker2D" parent="PathPoints/Bridges"]
+position = Vector2(752, 656)
+
+[node name="Bridge_6_9_A" type="Marker2D" parent="PathPoints/Bridges"]
+position = Vector2(464, 496)
+
+[node name="Bridge_6_9_B" type="Marker2D" parent="PathPoints/Bridges"]
+position = Vector2(464, 336)
+
+[node name="Bridge_15_4_A" type="Marker2D" parent="PathPoints/Bridges"]
+position = Vector2(1008, 368)
+
+[node name="Bridge_15_4_B" type="Marker2D" parent="PathPoints/Bridges"]
+position = Vector2(784, 368)
+
+[node name="Bridge_4_8_A" type="Marker2D" parent="PathPoints/Bridges"]
+position = Vector2(784, 304)
+
+[node name="Bridge_4_8_B" type="Marker2D" parent="PathPoints/Bridges"]
+position = Vector2(784, 208)
+
+[node name="Bridge_11_7_A" type="Marker2D" parent="PathPoints/Bridges"]
+position = Vector2(1744, 688)
+
+[node name="Bridge_11_7_B" type="Marker2D" parent="PathPoints/Bridges"]
+position = Vector2(1744, 880)
+
+[node name="Bridge_5_13_A" type="Marker2D" parent="PathPoints/Bridges"]
+position = Vector2(1488, 400)
+
+[node name="Bridge_5_13_B" type="Marker2D" parent="PathPoints/Bridges"]
+position = Vector2(1808, 208)
+
+[node name="Spawns" type="Node2D" parent="PathPoints"]
+
+[node name="Spawn_1" type="Marker2D" parent="PathPoints/Spawns"]
+position = Vector2(976, 560)
+
+[node name="Spawn_2" type="Marker2D" parent="PathPoints/Spawns"]
+position = Vector2(1072, 656)
+
+[node name="Spawn_3" type="Marker2D" parent="PathPoints/Spawns"]
+position = Vector2(912, 656)
+
+[node name="Spawn_4" type="Marker2D" parent="PathPoints/Spawns"]
+position = Vector2(1072, 560)
+
+[node name="Spawn_5" type="Marker2D" parent="PathPoints/Spawns"]
+position = Vector2(912, 560)
+
+[node name="Spawn_6" type="Marker2D" parent="PathPoints/Spawns"]
+position = Vector2(976, 656)
+
+[node name="Spawn_7" type="Marker2D" parent="PathPoints/Spawns"]
+position = Vector2(944, 592)
+
+[node name="Spawn_8" type="Marker2D" parent="PathPoints/Spawns"]
+position = Vector2(1040, 592)
+

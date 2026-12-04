@@ -4,7 +4,8 @@
 [ext_resource type="TileSet" uid="uid://be10msf26imnc" path="res://art/tilesets/tileset.tres" id="1_h1hhi"]
 [ext_resource type="SpriteFrames" uid="uid://dfsvqcmb1hcat" path="res://art/object art/chair_frames.tres" id="2_8bq5i"]
 [ext_resource type="PackedScene" path="res://Scenes/Objects/arrow.tscn" id="3_qy760"]
-[ext_resource type="PackedScene" uid="uid://bttf43thgkuuj" path="res://Objects/Music_Box.tscn" id="5_8bq5i"]
+[ext_resource type="SpriteFrames" uid="uid://dgs41rbsufu7n" path="res://art/object art/music_box_frames.tres" id="4_m7ael"]
+[ext_resource type="Script" path="res://Scripts/round_controller.gd" id="rc_round_controller"]
 
 [node name="level1_round1" type="Node2D" unique_id=1480707633]
 
