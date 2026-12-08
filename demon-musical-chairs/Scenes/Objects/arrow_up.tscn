@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://brm4v2obu8yrb"]
+
+[ext_resource type="Texture2D" uid="uid://ba23y6kce3c5c" path="res://art/Arrows/Button_up1.png" id="1_axyl5"]
+[ext_resource type="Texture2D" uid="uid://ejaojidq0sdx" path="res://art/Arrows/Button_pressed_up1.png" id="2_n2bv6"]
+
+[node name="ArrowUp" type="Node2D" unique_id=34560300]
+
+[node name="Arrow Up Pressed" type="Sprite2D" parent="." unique_id=886013149]
+texture = ExtResource("1_axyl5")
+
+[node name="Arrow Up not Pressed" type="Sprite2D" parent="." unique_id=454350335]
+visible = false
+texture = ExtResource("2_n2bv6")

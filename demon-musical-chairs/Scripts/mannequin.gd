@@ -10,7 +10,7 @@ class_name Mannequin
 ##   SEATED -> sitting on a chair
 ##   OUT -> lost the round, or kicked into the blood
 
-enum State { WANDER, SEEK, SEATED, OUT, PLAYER }
+enum State { WANDER, SEEK, SEATED, OUT, PLAYER, FALSE }
 
 ## From the node's position down to the feet (feet are on sprite row 61).
 const FEET_OFFSET := Vector2(0, 29)
@@ -104,11 +104,14 @@ func start_seeking() -> void:
 ## Put this mannequin on `chair` and stop moving.
 func sit_on(chair: ChairSlot) -> void:
 	target_chair = chair
-	state = State.SEATED
-	path.clear()
-	set_feet(chair.point())
-	facing = "forward"
-	_stand_still()
+	if "chair_frames_fake" in target_chair.Name:
+		state = State.FALSE 
+	else:
+		state = State.SEATED
+		path.clear()
+		set_feet(chair.point())
+		facing = "forward"
+		_stand_still()
 
 
 ## Round over and no chair: grey out and stop.
@@ -126,9 +129,15 @@ func forget_path() -> void:
 # --- Every frame ---
 
 func _physics_process(delta: float) -> void:
+	States(delta)
+
+
+func States(delta):
 	if state == State.OUT or state == State.SEATED:
 		return
 	# A kick plays out fully before anything else happens.
+	if state == State.FALSE:
+		_update_False(delta)
 	if kick_time >= 0.0:
 		_update_kick(delta)
 		return
@@ -140,6 +149,10 @@ func _physics_process(delta: float) -> void:
 		State.SEEK:
 			_update_seek(delta)
 
+func _update_False(delta: float) -> void:
+	_update_wander(delta) 
+	get_tree().create_timer(10.0).timeout
+	_update_seek(delta)
 
 ## Player: kick on "Kick", otherwise walk with the "Move ..." keys.
 func _update_player(delta: float) -> void:

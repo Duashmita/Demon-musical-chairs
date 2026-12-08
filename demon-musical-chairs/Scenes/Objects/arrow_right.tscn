@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://b05wcs35tqkf1"]
+
+[ext_resource type="Texture2D" uid="uid://d3n4c3jbah11d" path="res://art/Arrows/Button_RIght1.png" id="1_y77rs"]
+[ext_resource type="Texture2D" uid="uid://b3x3twrrmj04j" path="res://art/Arrows/Button_pressed_right1.png" id="2_0htgv"]
+
+[node name="Node2D" type="Node2D" unique_id=209102186]
+
+[node name="Arrow right not pressed" type="Sprite2D" parent="." unique_id=2039950502]
+texture = ExtResource("1_y77rs")
+
+[node name="Arrow right pressed" type="Sprite2D" parent="." unique_id=1766025871]
+visible = false
+texture = ExtResource("2_0htgv")

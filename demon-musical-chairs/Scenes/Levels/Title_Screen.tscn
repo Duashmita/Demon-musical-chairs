@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://p723214wp6q3"]
+
+[ext_resource type="Script" uid="uid://dhqgm6dhgivq1" path="res://Scripts/title_screen.gd" id="1_newa4"]
+[ext_resource type="Texture2D" uid="uid://cd7n8uldyig6n" path="res://art/backrounds/Title creen.png" id="2_lu8gk"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0xugh"]
+texture = ExtResource("2_lu8gk")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0xugh"]
+bg_color = Color(0.39112094, 0, 0.16202393, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8528513, 1.92523e-06, 0.5233455, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mqiqa"]
+bg_color = Color(0.76391155, 0, 0.22294617, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.41002637, 0.62389094, 1)
+
+[node name="TitleScreen" type="Control" unique_id=199701672]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_newa4")
+
+[node name="Panel" type="Panel" parent="." unique_id=1725742079]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 647.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_0xugh")
+
+[node name="Play" type="Button" parent="." unique_id=1838610640]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 455.0
+offset_right = 321.0
+offset_bottom = 499.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_0xugh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mqiqa")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mqiqa")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_mqiqa")
+text = "Play
+"
+
+[node name="Leave" type="Button" parent="." unique_id=130622601]
+layout_mode = 0
+offset_left = 834.0
+offset_top = 456.0
+offset_right = 1065.0
+offset_bottom = 500.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_0xugh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mqiqa")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mqiqa")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_mqiqa")
+text = "Leave
+"
+
+[connection signal="pressed" from="Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Leave" to="." method="_on_leave_pressed"]

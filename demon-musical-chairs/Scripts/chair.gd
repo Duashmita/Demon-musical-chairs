@@ -12,14 +12,15 @@ class_name ChairSlot
 const RED_FRAME := 4
 
 ## The chair's sprite in the level scene.
-var sprite: AnimatedSprite2D
+var sprite: AnimatedSprite2D 
+var Name : PackedStringArray
 ## The mannequin sitting on this chair, or null if nobody is.
 var occupant: Node = null
 
 
 func _init(chair_sprite: AnimatedSprite2D) -> void:
 	sprite = chair_sprite
-
+	Name = sprite.sprite_frames.get_animation_names()
 
 ## Where to stand to sit on this chair (the centre of the circle).
 func point() -> Vector2:

@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://vjqi2uopoemd"]
+
+[ext_resource type="Script" uid="uid://bjd7ihcaei6gk" path="res://Scripts/contract.gd" id="1_yw2e0"]
+[ext_resource type="Texture2D" uid="uid://dkt4nv8i03r0" path="res://art/backrounds/Doctument.png" id="2_2j8m8"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0xugh"]
+texture = ExtResource("2_2j8m8")
+
+[sub_resource type="FontVariation" id="FontVariation_1gfxo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bppoc"]
+bg_color = Color(0.43099898, 0, 0.047711715, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.5092157, 2.5268644e-06, 0.32184628, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8jrvg"]
+bg_color = Color(0.9322433, 6.0644747e-06, 0.43229267, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.91632897, 1.92523e-06, 0.44014117, 1)
+
+[node name="Contract" type="Control" unique_id=1241526092]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yw2e0")
+
+[node name="Panel" type="Panel" parent="." unique_id=1276863377]
+layout_mode = 0
+offset_right = 1148.0
+offset_bottom = 648.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_0xugh")
+
+[node name="accept" type="Button" parent="." unique_id=1687920478]
+layout_mode = 0
+offset_left = 730.0
+offset_top = 578.0
+offset_right = 919.0
+offset_bottom = 620.0
+theme_override_fonts/font = SubResource("FontVariation_1gfxo")
+theme_override_styles/normal = SubResource("StyleBoxFlat_bppoc")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8jrvg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8jrvg")
+text = "Accept"
+
+[node name="leave" type="Button" parent="." unique_id=1172045388]
+layout_mode = 0
+offset_left = 930.0
+offset_top = 576.0
+offset_right = 1130.0
+offset_bottom = 620.0
+theme_override_fonts/font = SubResource("FontVariation_1gfxo")
+theme_override_styles/normal = SubResource("StyleBoxFlat_bppoc")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8jrvg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8jrvg")
+text = "Deny"
+
+[connection signal="pressed" from="accept" to="." method="_on_accept_pressed"]
+[connection signal="pressed" from="leave" to="." method="_on_leave_pressed"]

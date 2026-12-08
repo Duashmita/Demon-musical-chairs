@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cig2wccle2dat"]
+
+[ext_resource type="SpriteFrames" uid="uid://dfsvqcmb1hcat" path="res://art/object art/chair_frames.tres" id="1_3vbrv"]
+
+[node name="Real_Chair" type="Node2D" unique_id=1120887458]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=607538591]
+sprite_frames = ExtResource("1_3vbrv")
+animation = &"appear"

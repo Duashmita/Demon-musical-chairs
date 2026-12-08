@@ -56,7 +56,7 @@ const MANNEQUIN_SCENES := [
 ]
 
 ## How many mannequins to spawn, the player included.
-@export var mannequin_count := 8
+@export var mannequin_count := 10
 ## Which one the player controls, as a position in MANNEQUIN_SCENES (0 = pink).
 @export var player_index := 0
 ## Seconds before the music starts.
@@ -84,19 +84,24 @@ const MANNEQUIN_SCENES := [
 ## Seconds the win/lose message shows before the next level loads.
 @export var result_delay := 2.5
 
+@export var player: Mannequin = null
+
 var phase := Phase.INTRO
 ## Seconds left in the current phase.
 var phase_time_left := 0.0
 ## Walkable map + pathfinding.
 var grid := NavGrid.new()
 var chairs: Array[ChairSlot] = []
+var chair_left = chairs.size()
 ## The NPC mannequins still in the round (not the player).
 var npcs: Array[Mannequin] = []
-var player: Mannequin = null
+
+var holding
 
 var ground: TileMapLayer
 var bridges: Array[TileMapLayer] = []
 var music_box: AnimatedSprite2D
+var sound: AudioStreamPlayer2D
 ## Text at the top of the screen.
 var hud: Label
 ## Level to load once the round is over, and the countdown until then.
@@ -105,19 +110,26 @@ var change_scene_in := -1.0
 
 
 func _ready() -> void:
+	chairspawn()
+	prepare()
+	
+func chairspawn():
+	var level := get_parent()
+	for chair_sprite in level.get_node("Chairs").get_children():
+		var chair := ChairSlot.new(chair_sprite)
+		chair.hide_chair()
+		chairs.append(chair)
+	
+func prepare():
 	var level := get_parent()
 	ground = level.get_node("Ground")
 	music_box = level.get_node("MusicBox")
+	sound = level.get_node("CreepyWindUpMusic")
 	for bridge in level.get_node("Bridges").get_children():
 		bridges.append(bridge)
 		# Showing/hiding a bridge changes where you can walk.
 		bridge.visibility_changed.connect(_build_grid)
 	_build_grid()
-
-	for chair_sprite in level.get_node("Chairs").get_children():
-		var chair := ChairSlot.new(chair_sprite)
-		chair.hide_chair()
-		chairs.append(chair)
 
 	_make_hud()
 	phase = Phase.INTRO
@@ -135,7 +147,6 @@ func _build_grid() -> void:
 	grid.build(ground, bridges, music_box_tiles, _bridge_end_markers())
 	for npc in npcs:
 		npc.forget_path()   # old paths may cross a bridge that's gone
-
 
 ## Read the invisible bridge-end markers in PathPoints/Bridges.
 ## Each bridge has two, named after it with _A and _B on the end
@@ -196,6 +207,7 @@ func _spawn_mannequins() -> void:
 	_add_camera()
 
 
+
 func _distance_to_nearest_chair(point: Vector2) -> float:
 	var nearest := INF
 	for chair in chairs:
@@ -222,6 +234,7 @@ func _add_camera() -> void:
 	camera.limit_top = int(top) - 96
 	camera.limit_right = int(right) + 96
 	camera.limit_bottom = int(bottom) + 96
+	camera.zoom = Vector2(2,2)
 	player.add_child(camera)
 	camera.make_current()
 
@@ -229,9 +242,14 @@ func _add_camera() -> void:
 # --- The round, frame by frame ---------------------------------------------
 
 func _process(delta: float) -> void:
+	playernull()
+	Phaseover(delta)
+	
+func playernull():
 	if player == null:
 		return   # mannequins not spawned yet
 
+func Phaseover(delta):
 	# Round over: count down, then load the next level (or this one again).
 	if phase == Phase.OVER:
 		if change_scene_in > 0.0:
@@ -252,21 +270,25 @@ func _process(delta: float) -> void:
 			_let_player_sit()
 			# Normally the round runs until time is up. It can end early once
 			# the player has a chair and every chair is taken.
-			if phase_time_left <= 0.0 or (player.is_seated() and _all_chairs_taken()):
+			if (player.is_seated()):
+				##and _all_chairs_taken()
 				_end_round()
 	_update_hud()
 
 
 func start_music() -> void:
 	phase = Phase.MUSIC
-	phase_time_left = randf_range(music_min_time, music_max_time)
+	phase_time_left = 13
+	#randf_range(music_min_time, music_max_time)
 	music_box.play(&"spin")
 	for npc in npcs:
 		npc.start_wandering()
+	$"../PopGoesWeasel".play()
 
 
 ## Stop the music now. Also called automatically when the music time runs out.
 func stop_music() -> void:
+	$"../PopGoesWeasel".stop()
 	phase = Phase.SCRAMBLE
 	phase_time_left = scramble_time
 	music_box.pause()   # the box stops spinning
@@ -382,6 +404,7 @@ func kick(kicker: Mannequin, dir: Vector2) -> void:
 ## A mannequin was kicked into the blood: it's no longer in the round.
 func on_kicked_out(mannequin: Mannequin) -> void:
 	npcs.erase(mannequin)
+	
 
 
 ## The player finished sinking into the blood: they lose right away.
@@ -414,4 +437,4 @@ func _update_hud() -> void:
 			hud.text = "Music's playing...   (Space to kick)"
 		Phase.SCRAMBLE:
 			var msg := "You got a chair!" if player.is_seated() else "Find a chair!"
-			hud.text = "%s  %.1f" % [msg, maxf(phase_time_left, 0.0)]
+			hud.text = "%s  %.1f" % [msg, maxf(chair_left, 0.0)]

@@ -1,7 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cjdaa10d5ansv"]
 
-[ext_resource type="Script" path="res://Scripts/mannequin.gd" id="1_itmxx"]
-[ext_resource type="Texture2D" path="res://art/Manequins_Sheets/Manequin_white.png" id="1_yc2qq"]
+[ext_resource type="Script" uid="uid://blk2lbobi5lrn" path="res://Scripts/mannequin.gd" id="1_itmxx"]
+[ext_resource type="Texture2D" uid="uid://clgnhnohlevgo" path="res://art/Manequins_Sheets/Manequin_white.png" id="1_yc2qq"]
+[ext_resource type="Texture2D" uid="uid://cvsjx7d50lhoy" path="res://art/object art/light.tres" id="3_05rgi"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_itmxx"]
 atlas = ExtResource("1_yc2qq")
@@ -516,3 +517,10 @@ shape = SubResource("RectangleShape2D_mqiqa")
 [node name="Left&Right Collison" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1810523929]
 position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_0xugh")
+
+[node name="PointLight2D" type="PointLight2D" parent="CharacterBody2D" unique_id=932037226]
+color = Color(0.9047972, 0.7188468, 0.21027645, 1)
+energy = 2.0
+shadow_enabled = true
+texture = ExtResource("3_05rgi")
+texture_scale = 4.0

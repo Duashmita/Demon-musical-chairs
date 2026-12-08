@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://de88tmgj3ul13"]
+
+[ext_resource type="Script" uid="uid://b2xij2y2hcxjg" path="res://Scenes/Objects/arrow_left.gd" id="1_micuo"]
+[ext_resource type="Texture2D" uid="uid://df50jpj0df12m" path="res://art/Arrows/Button_Left1.png" id="2_gowwf"]
+[ext_resource type="Texture2D" uid="uid://duupwpfd2q0bx" path="res://art/Arrows/Button_pressed_left1.png" id="3_05bbs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xugh"]
+size = Vector2(32, 32)
+
+[node name="ArrowLeft" type="Node2D" unique_id=1138474516]
+script = ExtResource("1_micuo")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1594422352]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1967131978]
+shape = SubResource("RectangleShape2D_0xugh")
+
+[node name="arrow left not pressed" type="Sprite2D" parent="." unique_id=279183541]
+texture = ExtResource("2_gowwf")
+
+[node name="pressed" type="Sprite2D" parent="." unique_id=480802130]
+visible = false
+texture = ExtResource("3_05bbs")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

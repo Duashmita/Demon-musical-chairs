@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dxy1ey1yt7f1d"]
+
+[ext_resource type="Script" uid="uid://c3a0re6yfub1" path="res://Scripts/spawn_marker.gd" id="1_akeoe"]
+[ext_resource type="PackedScene" uid="uid://cig2wccle2dat" path="res://Scenes/chair/chair.tscn" id="2_7g3nv"]
+[ext_resource type="PackedScene" uid="uid://cb218ae1qur56" path="res://Scenes/chair/fakechair.tscn" id="2_g1tsu"]
+
+[node name="Spawn" type="Node2D" unique_id=245217445]
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=657644970]
+script = ExtResource("1_akeoe")
+fake_object_to_spawn = ExtResource("2_g1tsu")
+real_object_to_spawn = ExtResource("2_7g3nv")
