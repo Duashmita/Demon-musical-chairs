@@ -519,9 +519,8 @@ position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_0xugh")
 
 [node name="PointLight2D" type="PointLight2D" parent="CharacterBody2D" unique_id=959671549]
-position = Vector2(0, -0.9999924)
-scale = Vector2(3.2890625, 2.4921875)
-color = Color(0.9047972, 0.7188468, 0.21027645, 1)
+position = Vector2(-0.5000076, -0.5000076)
+color = Color(0.54509807, 0.42352942, 0.09019608, 1)
 energy = 2.0
 shadow_enabled = true
 texture = ExtResource("3_l2ryg")

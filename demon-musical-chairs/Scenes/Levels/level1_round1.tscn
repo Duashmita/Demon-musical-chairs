@@ -380,20 +380,8 @@ position = Vector2(208, 256)
 sprite_frames = ExtResource("2_wkhrd")
 animation = &"appear"
 
-[node name="Chair_8" type="AnimatedSprite2D" parent="Chairs" unique_id=28712127]
-position = Vector2(461, 106)
-sprite_frames = ExtResource("2_wkhrd")
-animation = &"appear"
-frame = 4
-
-[node name="Chair_9" type="AnimatedSprite2D" parent="Chairs" unique_id=1780142613]
-position = Vector2(617, 418)
-sprite_frames = ExtResource("2_wkhrd")
-animation = &"appear"
-frame = 4
-
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1961106525]
-color = Color(0.20341736, 3.1736215e-07, 0.019241827, 1)
+color = Color(0.15390867, 2.3313332e-08, 0.011714457, 1)
 
 [node name="PopGoesWeasel" type="AudioStreamPlayer2D" parent="." unique_id=1405784006]
 stream = ExtResource("4_e2xai")

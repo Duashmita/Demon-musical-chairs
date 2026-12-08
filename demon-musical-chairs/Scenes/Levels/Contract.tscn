@@ -63,5 +63,15 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_8jrvg")
 theme_override_styles/hover = SubResource("StyleBoxFlat_8jrvg")
 text = "Deny"
 
+[node name="Label" type="Label" parent="." unique_id=974134050]
+layout_mode = 0
+offset_left = 169.0
+offset_top = 624.0
+offset_right = 660.0
+offset_bottom = 647.0
+theme_override_colors/font_color = Color(0.34901962, 0, 0, 1)
+theme_override_font_sizes/font_size = 12
+text = "P.S. If you fail to survive your all ten rounds I will steal your soul"
+
 [connection signal="pressed" from="accept" to="." method="_on_accept_pressed"]
 [connection signal="pressed" from="leave" to="." method="_on_leave_pressed"]

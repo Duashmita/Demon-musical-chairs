@@ -44,19 +44,9 @@ const LEVELS := [
 ]
 
 ## The 8 mannequin colours, spawned in this order.
-const MANNEQUIN_SCENES := [
-	"res://Manequins/Manequin_Pink.tscn",
-	"res://Manequins/Manequin_White.tscn",
-	"res://Manequins/Manequin_Orange.tscn",
-	"res://Manequins/Manequin_Yellow.tscn",
-	"res://Manequins/Manequin_Green.tscn",
-	"res://Manequins/Manequin_Teal.tscn",
-	"res://Manequins/Manequin_Blue.tscn",
-	"res://Manequins/Manequin_Purple.tscn",
-]
 
 ## How many mannequins to spawn, the player included.
-@export var mannequin_count := 10
+
 ## Which one the player controls, as a position in MANNEQUIN_SCENES (0 = pink).
 @export var player_index := 0
 ## Seconds before the music starts.
@@ -193,8 +183,8 @@ func _spawn_mannequins() -> void:
 	# Mix them up so each colour starts somewhere different every round.
 	spots.shuffle()
 
-	for i in mannequin_count:
-		var mannequin: Mannequin = load(MANNEQUIN_SCENES[i % MANNEQUIN_SCENES.size()]).instantiate()
+	for i in Information.MANEQUIN_COUNT:
+		var mannequin: Mannequin = load(Information.MANNEQUIN_SCENES[i % Information.MANNEQUIN_SCENES.size()]).instantiate()
 		mannequin.controller = self
 		holder.add_child(mannequin)
 		mannequin.set_feet(spots[i % spots.size()])
@@ -244,10 +234,15 @@ func _add_camera() -> void:
 func _process(delta: float) -> void:
 	playernull()
 	Phaseover(delta)
+	Failchair(delta)
 	
 func playernull():
 	if player == null:
 		return   # mannequins not spawned yet
+
+func Failchair(delta):
+	if _all_chairs_taken() == true:
+		get_tree().change_scene_to_file("res://Scenes/Levels/Contract.tscn")
 
 func Phaseover(delta):
 	# Round over: count down, then load the next level (or this one again).
@@ -312,8 +307,10 @@ func _let_player_sit() -> void:
 func _all_chairs_taken() -> bool:
 	for chair in chairs:
 		if chair.occupant == null:
+			chair_left += 1
 			return false
 	return true
+	
 
 
 func _end_round() -> void:
@@ -335,6 +332,8 @@ func _end_round() -> void:
 	elif index + 1 < LEVELS.size():
 		next_scene = LEVELS[index + 1]
 		hud.text = "You got a chair! Next level..."
+		Information.MANNEQUIN_SCENES.remove_at(0)
+		Information.MANEQUIN_COUNT -= 1
 	else:
 		next_scene = ""   # last level: stay here
 		hud.text = "You got a chair! You beat every level!"
