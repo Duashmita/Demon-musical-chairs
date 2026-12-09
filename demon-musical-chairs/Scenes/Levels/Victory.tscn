@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://dymduh5iyxtml"]
+
+[ext_resource type="Texture2D" uid="uid://4rsjimatlotp" path="res://art/backrounds/Victory.png" id="1_3488y"]
+[ext_resource type="Script" uid="uid://dp5poyrys5mib" path="res://Scenes/Levels/victory.gd" id="1_naia2"]
+[ext_resource type="AudioStream" uid="uid://b5tj31r8td1hs" path="res://art/music/re-zero-return-by-death.mp3" id="3_2527h"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8jrvg"]
+texture = ExtResource("1_3488y")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0xugh"]
+bg_color = Color(0.5614613, 0.13054234, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_naia2"]
+bg_color = Color(0.9119487, 0, 0.21532375, 1)
+
+[node name="Control" type="Control" unique_id=1284297187]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_naia2")
+
+[node name="Panel" type="Panel" parent="." unique_id=2096051106]
+layout_mode = 0
+offset_right = 1149.0
+offset_bottom = 638.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_8jrvg")
+
+[node name="Button" type="Button" parent="." unique_id=237854845]
+layout_mode = 0
+offset_left = 123.0
+offset_top = 450.0
+offset_right = 293.0
+offset_bottom = 492.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_0xugh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_naia2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_naia2")
+text = "Stay and Fuffill your Wish"
+
+[node name="Button2" type="Button" parent="." unique_id=183576893]
+layout_mode = 0
+offset_left = 849.0
+offset_top = 446.0
+offset_right = 1019.0
+offset_bottom = 488.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_0xugh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_naia2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_naia2")
+text = "Leave and Keep Your Soul"
+
+[node name="Return_Death" type="AudioStreamPlayer2D" parent="." unique_id=317768788]
+stream = ExtResource("3_2527h")
+volume_db = 16.065
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]

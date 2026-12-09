@@ -104,14 +104,13 @@ func start_seeking() -> void:
 ## Put this mannequin on `chair` and stop moving.
 func sit_on(chair: ChairSlot) -> void:
 	target_chair = chair
-	if "chair_frames_fake" in target_chair.Name:
-		state = State.FALSE 
-	else:
-		state = State.SEATED
-		path.clear()
-		set_feet(chair.point())
-		facing = "forward"
-		_stand_still()
+	state = State.SEATED
+	path.clear()
+	set_feet(chair.point())
+	facing = "forward"
+	_stand_still()
+	Information.CHAIR_COUNT -= 1
+		
 
 
 ## Round over and no chair: grey out and stop.

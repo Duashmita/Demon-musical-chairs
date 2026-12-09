@@ -40,7 +40,7 @@ const LEVELS := [
 	"res://Scenes/Levels/level2_round1.tscn",
 	"res://Scenes/Levels/level2_round2.tscn",
 	"res://Scenes/Levels/level2_round3.tscn",
-	"res://Scenes/Levels/level3.tscn",
+	"res://Scenes/Levels/Victory.tscn",
 ]
 
 ## The 8 mannequin colours, spawned in this order.
@@ -241,8 +241,12 @@ func playernull():
 		return   # mannequins not spawned yet
 
 func Failchair(delta):
-	if _all_chairs_taken() == true:
-		get_tree().change_scene_to_file("res://Scenes/Levels/Contract.tscn")
+	if player.is_seated() == false:
+		if _all_chairs_taken() == true:
+			$"../Return_Death".play()
+			await get_tree().create_timer(2.0).timeout 
+			$"../Return_Death".stop()
+			get_tree().change_scene_to_file("res://Scenes/Levels/Contract.tscn")
 
 func Phaseover(delta):
 	# Round over: count down, then load the next level (or this one again).
@@ -334,6 +338,10 @@ func _end_round() -> void:
 		hud.text = "You got a chair! Next level..."
 		Information.MANNEQUIN_SCENES.remove_at(0)
 		Information.MANEQUIN_COUNT -= 1
+		Information.MINUS_MAX_CHAIR = Information.MAX_CHAIR_COUNT
+		Information.MINUS_MAX_CHAIR -= Information.MINUS
+		Information.CHAIR_COUNT = Information.MINUS_MAX_CHAIR
+		Information.MINUS += 1
 	else:
 		next_scene = ""   # last level: stay here
 		hud.text = "You got a chair! You beat every level!"
@@ -435,5 +443,5 @@ func _update_hud() -> void:
 		Phase.MUSIC:
 			hud.text = "Music's playing...   (Space to kick)"
 		Phase.SCRAMBLE:
-			var msg := "You got a chair!" if player.is_seated() else "Find a chair!"
-			hud.text = "%s  %.1f" % [msg, maxf(chair_left, 0.0)]
+			var msg := "You got a chair!" if player.is_seated() else "Find a chair! Chairs left: "
+			hud.text = "%s  %.1f" % [msg, Information.CHAIR_COUNT]

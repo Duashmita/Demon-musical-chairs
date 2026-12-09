@@ -13,6 +13,10 @@ var MANNEQUIN_SCENES := [
 ]
 
 var MANEQUIN_COUNT = 8
+var MAX_CHAIR_COUNT = 7
+var MINUS_MAX_CHAIR = 7
+var MINUS = 1
+var CHAIR_COUNT = 7 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

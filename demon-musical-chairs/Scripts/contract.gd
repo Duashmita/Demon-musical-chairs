@@ -14,6 +14,5 @@ func _process(delta: float) -> void:
 func _on_accept_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/Levels/level1_round1.tscn")
 
-
 func _on_leave_pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/Title_Screen.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Levels/Title_Screen.tscn")

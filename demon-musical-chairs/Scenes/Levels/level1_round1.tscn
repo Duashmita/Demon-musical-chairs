@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://dacuww4i4kc2y" path="res://art/music/151320__cgrote__pop-goes-the-weasel-music-box.wav" id="4_e2xai"]
 [ext_resource type="SpriteFrames" uid="uid://dgs41rbsufu7n" path="res://art/object art/music_box_frames.tres" id="4_wkhrd"]
 [ext_resource type="Script" uid="uid://cxfj8jgernw05" path="res://Scripts/round_controller.gd" id="6_e2xai"]
+[ext_resource type="AudioStream" uid="uid://b5tj31r8td1hs" path="res://art/music/re-zero-return-by-death.mp3" id="7_3efwo"]
 
 [node name="level1_round1" type="Node2D" unique_id=1480707633]
 
@@ -36,7 +37,7 @@ tile_map_data = PackedByteArray("AAAaABUAAAAIAAsAAAAbABUAAAAIAAwAAAAcABUAAAAHAAs
 tile_set = ExtResource("1_wkhrd")
 
 [node name="Bridge_4_to_5" type="TileMapLayer" parent="Bridges" unique_id=1022628598]
-position = Vector2(2, 0)
+position = Vector2(1, 0)
 tile_map_data = PackedByteArray("AAARABQAAAAJAAsAAAASABQAAAAGAAwAAAATABQAAAAJAAwAAAAUABQAAAAJAAsAAAA=")
 tile_set = ExtResource("1_wkhrd")
 
@@ -120,7 +121,7 @@ tile_set = ExtResource("1_wkhrd")
 tile_set = ExtResource("1_wkhrd")
 
 [node name="MusicBox" type="AnimatedSprite2D" parent="." unique_id=1648480579]
-position = Vector2(609, 332)
+position = Vector2(607, 385)
 sprite_frames = ExtResource("4_wkhrd")
 animation = &"spin"
 
@@ -279,106 +280,46 @@ position = Vector2(928, 270)
 [node name="Spawns" type="Node2D" parent="PathPoints" unique_id=710430128]
 
 [node name="Spawn_1" type="Marker2D" parent="PathPoints/Spawns" unique_id=97833925]
-position = Vector2(-132, -143)
+position = Vector2(-78, 163)
 
 [node name="Spawn_2" type="Marker2D" parent="PathPoints/Spawns" unique_id=1923543796]
-position = Vector2(1313, 976)
+position = Vector2(1033, 955)
 
 [node name="Spawn_3" type="Marker2D" parent="PathPoints/Spawns" unique_id=2085378808]
-position = Vector2(-84, -194)
+position = Vector2(346, -179)
 
 [node name="Spawn_4" type="Marker2D" parent="PathPoints/Spawns" unique_id=325752496]
-position = Vector2(-92, 981)
+position = Vector2(55, 951)
 
 [node name="Spawn_5" type="Marker2D" parent="PathPoints/Spawns" unique_id=1025728404]
 position = Vector2(1307, -186)
 
 [node name="Spawn_6" type="Marker2D" parent="PathPoints/Spawns" unique_id=597262113]
-position = Vector2(-128, 943)
+position = Vector2(-98, 688)
 
 [node name="Spawn_7" type="Marker2D" parent="PathPoints/Spawns" unique_id=1332935784]
-position = Vector2(1349, -152)
+position = Vector2(1338, 152)
 
 [node name="Spawn_8" type="Marker2D" parent="PathPoints/Spawns" unique_id=475984860]
-position = Vector2(1347, 934)
+position = Vector2(1335, 782)
 
 [node name="Spawn_9" type="Marker2D" parent="PathPoints/Spawns" unique_id=1715571107]
 position = Vector2(-77, -132)
 
 [node name="Spawn_10" type="Marker2D" parent="PathPoints/Spawns" unique_id=416872027]
-position = Vector2(1280, 908)
+position = Vector2(501, 969)
 
-[node name="Chairs_spawn" type="Node2D" parent="." unique_id=2110268304]
-visible = false
+[node name="Spawn_11" type="Marker2D" parent="PathPoints/Spawns" unique_id=722936601]
+position = Vector2(779, 944)
 
-[node name="Chair_Spawn_1" type="Marker2D" parent="Chairs_spawn" unique_id=2015259006]
-position = Vector2(464, 108)
+[node name="Spawn_12" type="Marker2D" parent="PathPoints/Spawns" unique_id=1497683696]
+position = Vector2(887, -152)
 
-[node name="Chair_Spawn_2" type="Marker2D" parent="Chairs_spawn" unique_id=361097706]
-position = Vector2(208, 271)
+[node name="Spawn_13" type="Marker2D" parent="PathPoints/Spawns" unique_id=1349673708]
+position = Vector2(-84, 5)
 
-[node name="Chair_Spawn_3" type="Marker2D" parent="Chairs_spawn" unique_id=980990896]
-position = Vector2(758, 108)
-
-[node name="Chair_Spawn_4" type="Marker2D" parent="Chairs_spawn" unique_id=1807885578]
-position = Vector2(1010, 273)
-
-[node name="Chair_Spawn_5" type="Marker2D" parent="Chairs_spawn" unique_id=51945787]
-position = Vector2(1009, 533)
-
-[node name="Chair_Spawn_6" type="Marker2D" parent="Chairs_spawn" unique_id=1137220766]
-position = Vector2(750, 655)
-
-[node name="Chair_Spawn_7" type="Marker2D" parent="Chairs_spawn" unique_id=1009288841]
-position = Vector2(457, 657)
-
-[node name="Chair_Spawn_8" type="Marker2D" parent="Chairs_spawn" unique_id=503812551]
-position = Vector2(204, 527)
-
-[node name="Chair_Spawn_9" type="Marker2D" parent="Chairs_spawn" unique_id=24458944]
-position = Vector2(608, 419)
-
-[node name="Chairs" type="Node2D" parent="." unique_id=1684010258]
-
-[node name="Chair_1" type="AnimatedSprite2D" parent="Chairs" unique_id=572671276]
-position = Vector2(753, 109)
-sprite_frames = ExtResource("2_wkhrd")
-animation = &"appear"
-
-[node name="Chair_2" type="AnimatedSprite2D" parent="Chairs" unique_id=1920842685]
-position = Vector2(1007, 272)
-sprite_frames = ExtResource("2_wkhrd")
-animation = &"appear"
-frame = 4
-
-[node name="Chair_3" type="AnimatedSprite2D" parent="Chairs" unique_id=1984038182]
-position = Vector2(1010, 524)
-sprite_frames = ExtResource("2_wkhrd")
-animation = &"appear"
-frame = 4
-
-[node name="Chair_4" type="AnimatedSprite2D" parent="Chairs" unique_id=76293961]
-position = Vector2(757, 659)
-sprite_frames = ExtResource("2_wkhrd")
-animation = &"appear"
-frame = 4
-
-[node name="Chair_5" type="AnimatedSprite2D" parent="Chairs" unique_id=1240334014]
-position = Vector2(466, 662)
-sprite_frames = ExtResource("2_wkhrd")
-animation = &"appear"
-frame = 4
-
-[node name="Chair_6" type="AnimatedSprite2D" parent="Chairs" unique_id=1932125496]
-position = Vector2(212, 528)
-sprite_frames = ExtResource("2_wkhrd")
-animation = &"appear"
-frame = 4
-
-[node name="Chair_7" type="AnimatedSprite2D" parent="Chairs" unique_id=1722285128]
-position = Vector2(208, 256)
-sprite_frames = ExtResource("2_wkhrd")
-animation = &"appear"
+[node name="Spawn_14" type="Marker2D" parent="PathPoints/Spawns" unique_id=1054406314]
+position = Vector2(-92, 501)
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1961106525]
 color = Color(0.15390867, 2.3313332e-08, 0.011714457, 1)
@@ -386,3 +327,50 @@ color = Color(0.15390867, 2.3313332e-08, 0.011714457, 1)
 [node name="PopGoesWeasel" type="AudioStreamPlayer2D" parent="." unique_id=1405784006]
 stream = ExtResource("4_e2xai")
 volume_db = -8.67
+
+[node name="Return_Death" type="AudioStreamPlayer2D" parent="." unique_id=1270427007]
+stream = ExtResource("7_3efwo")
+volume_db = 23.675
+
+[node name="Chairs" type="Node2D" parent="." unique_id=250738348]
+
+[node name="Chair_4" type="AnimatedSprite2D" parent="Chairs" unique_id=339847477]
+position = Vector2(1010, 528)
+sprite_frames = ExtResource("2_wkhrd")
+animation = &"appear"
+frame = 4
+
+[node name="Chair_5" type="AnimatedSprite2D" parent="Chairs" unique_id=1981106451]
+position = Vector2(465, 108)
+sprite_frames = ExtResource("2_wkhrd")
+animation = &"appear"
+frame = 4
+
+[node name="Chair_6" type="AnimatedSprite2D" parent="Chairs" unique_id=1773110538]
+position = Vector2(212, 528)
+sprite_frames = ExtResource("2_wkhrd")
+animation = &"appear"
+frame = 4
+
+[node name="Chair_1" type="AnimatedSprite2D" parent="Chairs" unique_id=622334207]
+position = Vector2(207, 270)
+sprite_frames = ExtResource("2_wkhrd")
+animation = &"appear"
+
+[node name="Chair_2" type="AnimatedSprite2D" parent="Chairs" unique_id=2038399969]
+position = Vector2(1007, 272)
+sprite_frames = ExtResource("2_wkhrd")
+animation = &"appear"
+frame = 4
+
+[node name="Chair_3" type="AnimatedSprite2D" parent="Chairs" unique_id=1751677367]
+position = Vector2(744, 107)
+sprite_frames = ExtResource("2_wkhrd")
+animation = &"appear"
+frame = 4
+
+[node name="Chair_7" type="AnimatedSprite2D" parent="Chairs" unique_id=1240807357]
+position = Vector2(463, 658)
+sprite_frames = ExtResource("2_wkhrd")
+animation = &"appear"
+frame = 4

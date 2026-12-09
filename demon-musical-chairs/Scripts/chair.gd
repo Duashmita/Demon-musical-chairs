@@ -20,7 +20,6 @@ var occupant: Node = null
 
 func _init(chair_sprite: AnimatedSprite2D) -> void:
 	sprite = chair_sprite
-	Name = sprite.sprite_frames.get_animation_names()
 
 ## Where to stand to sit on this chair (the centre of the circle).
 func point() -> Vector2:
