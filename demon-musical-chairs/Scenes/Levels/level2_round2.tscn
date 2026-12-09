@@ -198,6 +198,6 @@ visible = false
 stream = ExtResource("6_gpvky")
 volume_db = -8.67
 
-[node name="Return_Death" type="AudioStreamPlayer2D" parent="." unique_id=604780108]
+[node name="Return_Death" type="AudioStreamPlayer" parent="." unique_id=261621186]
 stream = ExtResource("7_gpvky")
-volume_db = 16.065
+volume_db = 15.476

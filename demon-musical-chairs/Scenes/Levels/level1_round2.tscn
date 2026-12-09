@@ -383,7 +383,6 @@ color = Color(0.11912755, 4.512258e-08, 0.007566747, 1)
 stream = ExtResource("4_qy760")
 volume_db = -8.67
 
-[node name="Return_Death" type="AudioStreamPlayer2D" parent="." unique_id=971059206]
+[node name="Return_Death" type="AudioStreamPlayer" parent="." unique_id=1342109797]
 stream = ExtResource("7_m7ael")
-volume_db = 16.065
-pitch_scale = 2.01
+volume_db = 11.762

@@ -244,8 +244,6 @@ func Failchair(delta):
 	if player.is_seated() == false:
 		if _all_chairs_taken() == true:
 			$"../Return_Death".play()
-			await get_tree().create_timer(2.0).timeout 
-			$"../Return_Death".stop()
 			get_tree().change_scene_to_file("res://Scenes/Levels/Contract.tscn")
 
 func Phaseover(delta):
